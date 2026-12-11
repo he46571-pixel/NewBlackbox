@@ -16,8 +16,9 @@ jobs:
           distribution: 'temurin'
       - name: Install NDK 29.0.13846066
         run: |
-          echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;29.0.13846066"
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
       - name: Build Bcore release AAR arm64 only
         run: ./gradlew :Bcore:assembleRelease -PabiFilters=arm64-v8a
         env:
